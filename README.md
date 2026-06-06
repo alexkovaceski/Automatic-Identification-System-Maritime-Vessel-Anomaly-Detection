@@ -62,6 +62,63 @@ There is also an offline converter script at `scripts/convert-amsa-shapefile.ts`
 - Extremely low barrier to PoC using only public data
 - Aligned with AUKUS Pillar 2 advanced capabilities discussions and GovAI use cases
 
+## Deployment (Tailscale / systemd)
+
+The site is built as a fully static export for easy hosting on remote machines (no Node.js runtime required on the target).
+
+### Quick local static preview
+```bash
+npm run build
+npx serve out -l 3001
+```
+
+### Deploy to a remote Tailscale host (e.g. alex-g15)
+
+1. Build the static site:
+   ```bash
+   npm run build
+   tar -czf ais-demo-static.tar.gz -C out .
+   ```
+
+2. Copy files to the target (over Tailscale):
+   ```bash
+   scp ais-demo-static.tar.gz start.sh ais-demo.service user@alex-g15:~/
+   ```
+
+3. On the target:
+   ```bash
+   mkdir -p ~/ais-demo
+   tar -xzf ~/ais-demo-static.tar.gz -C ~/ais-demo
+   chmod +x ~/ais-demo/start.sh
+   cd ~/ais-demo
+
+   # Manual start (defaults to port 3001)
+   ./start.sh
+
+   # Or on a different port
+   ./start.sh 3002
+
+   # Stop
+   ./start.sh stop
+   ```
+
+4. For automatic start on boot (recommended for persistent hosting):
+
+   Copy the systemd unit and enable it:
+   ```bash
+   sudo cp ~/ais-demo.service /etc/systemd/system/ais-demo.service
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now ais-demo.service
+
+   # Check status
+   sudo systemctl status ais-demo.service
+   ```
+
+   **For multiple sites**: Use different ports (e.g. 3001, 3002, 3003) and copy/rename the service file (e.g. `ais-demo-3001.service`, `ais-demo-3002.service`).
+
+Access the site from any Tailscale machine at:
+- `http://alex-g15:3001`
+
 ## Disclaimer
 
 This is a demonstration and technical evaluation tool only. Not intended for operational decision-making.
