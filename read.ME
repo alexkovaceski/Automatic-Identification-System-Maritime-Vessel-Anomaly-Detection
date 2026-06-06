@@ -1,16 +1,7 @@
-# AIS Vessel Anomaly Detection PoC
+# Sovereign Maritime Vessel Anomaly Detection
 
-Application of market microstructure-inspired outlier detection to Automatic Identification System (AIS) vessel data for maritime domain awareness.
+See [README.md](./README.md) for full documentation.
 
-## Overview
-This project adapts unsupervised regime detection (UMAP + HDBSCAN) and behavioural classifiers from quantitative finance to identify anomalous vessel behaviour in Australian waters, including AIS spoofing, dark fleet operations, unusual rendezvous patterns, and trajectory deviations.
+This directory contains a fully functional, self-contained Next.js demo website for Australian sovereign maritime anomaly detection using public AMSA-style AIS data.
 
-**Data**: Public monthly AMSA Vessel Traffic datasets (shapefiles covering Australia's SAR region).
-
-**Key Capabilities**:
-- Trajectory and speed regime clustering
-- Signal loss / dark vessel detection
-- Identity rotation and co-location anomalies
-- Explainable alerts with geospatial visualisation
-
-Supports Australian Border Force, AMSA, and Defence domain awareness priorities under AUKUS framing.
+Key entry point: `app/page.tsx` + `app/components/InteractiveDemo.tsx`

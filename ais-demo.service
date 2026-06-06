@@ -1,0 +1,18 @@
+[Unit]
+Description=Sovereign AIS Maritime Anomaly Detection Demo (Static)
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=algolotl
+Group=algolotl
+WorkingDirectory=/home/algolotl/ais-demo
+ExecStart=/usr/bin/python3 -m http.server 3001 --bind 0.0.0.0
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
