@@ -45,3 +45,7 @@ next-env.d.ts
 .idea/
 *.log
 ais-demo-static.tar.gz
+
+# AI / tool generated
+AGENTS.md
+CLAUDE.md
